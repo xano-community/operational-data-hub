@@ -1,6 +1,8 @@
 # Operational Data Hub
 
-> **Why this exists.** Your data warehouse is the source of truth, but you can't hand app teams a direct connection to it — there's no caching, no access control, no audit, and every team ends up hand-rolling raw SQL that hammers your compute bill. This template puts a governed API in front of the warehouse: validated queries, cached results, a shared-secret gate, and a full audit log of who asked for what. App and product teams consume clean, fast, permissioned data through one endpoint — and your data team stops being a human query proxy.
+## Why this exists
+
+Your data warehouse is the source of truth, but you can't hand app teams a direct connection to it — there's no caching, no access control, no audit, and every team ends up hand-rolling raw SQL that hammers your compute bill. This template puts a governed API in front of the warehouse: validated queries, cached results, a shared-secret gate, and a full audit log of who asked for what. App and product teams consume clean, fast, permissioned data through one endpoint — and your data team stops being a human query proxy.
 
 A self-contained **full-app template** for Xano: a XanoScript backend plus a single-file HTML dashboard, sitting in front of **Snowflake**. Every response comes back as one normalized envelope — `{ success, data, metadata: { request_id, source, cache_status }, errors }` — so callers never touch raw SQL or raw Snowflake JSON.
 
